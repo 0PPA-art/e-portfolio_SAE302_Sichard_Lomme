@@ -1,0 +1,406 @@
+/* ===== Variables & thème ===== */
+:root {
+  --bg: #f6f8f7;
+  --card: #ffffff;
+  --fg: #1b2a2e;
+  --mute: #55666a;
+  --line: #c9d6d4;
+  --acc: #1f6f78;
+  --todo-bg: #fff3d6;
+  --todo-fg: #7a4b00;
+  --code: #eaf0ef;
+
+  /* Couleurs des sections (inspirées du guide portfolio) */
+  --c-projet: #1f6f78;
+  --c-f1: #2b6cb0;      /* bleu */
+  --c-f2: #2b6cb0;
+  --c-f3: #6b46c1;      /* violet */
+  --c-f4: #6b46c1;
+  --c-f5: #c05621;      /* orange */
+  --c-f6: #c05621;
+  --c-bilan: #1f6f78;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101a1c;
+    --card: #172427;
+    --fg: #e6eeee;
+    --mute: #9fb2b4;
+    --line: #2e4346;
+    --acc: #58b9c4;
+    --todo-bg: #3a2d10;
+    --todo-fg: #f2c777;
+    --code: #0d1618;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #101a1c;
+  --card: #172427;
+  --fg: #e6eeee;
+  --mute: #9fb2b4;
+  --line: #2e4346;
+  --acc: #58b9c4;
+  --todo-bg: #3a2d10;
+  --todo-fg: #f2c777;
+  --code: #0d1618;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ===== Corps & police Calibri ===== */
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(180deg, rgba(246, 248, 247, 0.92) 0%, rgba(246, 248, 247, 0.97) 100%),
+    url("bg-police.png");
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center top;
+  color: var(--fg);
+  font-family: Calibri, "Segoe UI", Candara, "DejaVu Sans", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-image:
+      linear-gradient(180deg, rgba(16, 26, 28, 0.94) 0%, rgba(16, 26, 28, 0.97) 100%),
+      url("bg-police.png");
+  }
+}
+
+h1, h2, h3, h4 {
+  font-family: Calibri, "Segoe UI", Candara, "DejaVu Sans", system-ui, sans-serif;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 600;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 4rem;
+}
+
+/* ===== En-tête ===== */
+header {
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 3px solid var(--acc);
+  position: relative;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--acc), transparent);
+}
+
+h1 {
+  font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+  color: var(--acc);
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  color: var(--mute);
+  margin: 0.55rem 0 0;
+  font-size: 0.98rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin: 1.3rem 0 0;
+  font-size: 0.92rem;
+}
+
+nav a {
+  color: var(--acc);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+
+nav a:hover {
+  border-bottom-color: var(--acc);
+}
+
+a {
+  color: var(--acc);
+}
+
+/* ===== Titres de section ===== */
+h2 {
+  font-size: 1.45rem;
+  margin: 2.5rem 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--line);
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+/* ===== Éléments utilitaires ===== */
+.todo {
+  display: inline-block;
+  background: var(--todo-bg);
+  color: var(--todo-fg);
+  border-radius: 4px;
+  padding: 0 0.4rem;
+  font-size: 0.88rem;
+}
+
+.note {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--acc);
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  margin: 1.2rem 0;
+  font-size: 0.94rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* ===== Timeline des fiches ===== */
+.route {
+  position: relative;
+  margin-left: 0.6rem;
+  padding-left: 1.7rem;
+  border-left: 3px solid var(--acc);
+}
+
+.route article {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.15rem 1.3rem;
+  margin: 0 0 1.7rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s;
+}
+
+.route article:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.route article::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.7rem - 10px);
+  top: 1.35rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--acc);
+  z-index: 1;
+}
+
+/* Contours colorés par fiche (même logique que le guide) */
+#f1 {
+  border-left: 5px solid var(--c-f1);
+}
+#f1::before {
+  border-color: var(--c-f1);
+}
+
+#f2 {
+  border-left: 5px solid var(--c-f2);
+}
+#f2::before {
+  border-color: var(--c-f2);
+}
+
+#f3 {
+  border-left: 5px solid var(--c-f3);
+}
+#f3::before {
+  border-color: var(--c-f3);
+}
+
+#f4 {
+  border-left: 5px solid var(--c-f4);
+}
+#f4::before {
+  border-color: var(--c-f4);
+}
+
+#f5 {
+  border-left: 5px solid var(--c-f5);
+}
+#f5::before {
+  border-color: var(--c-f5);
+}
+
+#f6 {
+  border-left: 5px solid var(--c-f6);
+}
+#f6::before {
+  border-color: var(--c-f6);
+}
+
+/* Section projet */
+#projet {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c-projet);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Bilan */
+#bilan {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--c-bilan);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-top: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+  color: var(--fg);
+}
+
+.tags {
+  color: var(--mute);
+  font-size: 0.88rem;
+  margin: 0 0 0.7rem;
+  font-weight: 500;
+}
+
+h4 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+  color: var(--acc);
+  font-weight: 600;
+}
+
+/* Couleurs de h4 adaptées aux fiches */
+#f1 h4 { color: var(--c-f1); }
+#f2 h4 { color: var(--c-f2); }
+#f3 h4 { color: var(--c-f3); }
+#f4 h4 { color: var(--c-f4); }
+#f5 h4 { color: var(--c-f5); }
+#f6 h4 { color: var(--c-f6); }
+
+ul {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin: 0.25rem 0;
+}
+
+blockquote {
+  margin: 0.45rem 0;
+  padding: 0.25rem 0.9rem;
+  border-left: 3px solid var(--line);
+  color: var(--mute);
+  font-size: 0.93rem;
+}
+
+pre {
+  background: var(--code);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  border: 1px solid var(--line);
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.wrap {
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+  min-width: 34rem;
+}
+
+th, td {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--card);
+  font-weight: 600;
+  color: var(--acc);
+}
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+
+/* ===== Images décoratives ===== */
+.hero-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2rem auto 0.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--line);
+}
+
+.section-img {
+  float: right;
+  max-width: 180px;
+  margin: 0 0 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 600px) {
+  .section-img {
+    float: none;
+    display: block;
+    margin: 0.8rem auto;
+    max-width: 220px;
+  }
+}
