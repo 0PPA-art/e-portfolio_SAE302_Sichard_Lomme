@@ -56,8 +56,19 @@
     <p>Ce qui a moins bien marché : le document est resté <strong>incomplet</strong> (il contient encore « NetworkX (à trouver autre chose) »). Il prévoyait une application locale sans dépendance réseau, alors que nous avons construit un client/serveur avec une VM : notre bilan reconnaît que cet écart d’architecture, comme celui du connecteur SQL, a été repéré <strong>tardivement</strong>. L’« anticipation des zones de trafic dense » (Should have) n’a pas été réalisée, et le fond de carte ajouté sans être demandé a coûté un commit le 15 novembre. Leçon : revérifier le cahier des charges à chaque jalon, et y fixer dès le départ l’architecture réseau.</p>
     <h4>4. Traces et preuves</h4>
     <ul>
-      <li>Cahier des charges Les Nameks (tableau MoSCoW, Gantt) et Bilan_projet.pdf (tableaux prévu/réel, analyse des écarts) — <span class="todo"><a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/Bilan_projet.pdf">Texte du lien</a>https://github.com/QuantumCommit7/Les_Nameks/blob/main/Bilan_projet.pdf</span></a></li>
-      <li><span class="todo"><a href="https://docs.google.com/document/d/1uQsTGiJqVbe6Ld9c8Q9CLkHPevR_4f8ORdLs-KfhTtE/edit?tab=t.0#heading=h.aczyuw2yex2w">https://docs.google.com/document/d/1uQsTGiJqVbe6Ld9c8Q9CLkHPevR_4f8ORdLs-KfhTtE/edit?tab=t.0#heading=h.aczyuw2yex2w</span></a></li>
+      <li>
+        Cahier des charges Les Nameks (tableau MoSCoW, Gantt) et
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/Bilan_projet.pdf" target="_blank">Bilan_projet.pdf</a>
+        (tableaux prévu/réel, analyse des écarts)
+      </li>
+      <li>
+        Compte rendu / suivi :
+        <a href="https://docs.google.com/document/d/1uQsTGiJqVbe6Ld9c8Q9CLkHPevR_4f8ORdLs-KfhTtE/edit?tab=t.0#heading=h.aczyuw2yex2w" target="_blank">document Google de suivi</a>
+      </li>
+      <li>
+        Dépôt projet :
+        <a href="https://github.com/QuantumCommit7/Les_Nameks" target="_blank">github.com/QuantumCommit7/Les_Nameks</a>
+      </li>
     </ul>
   </article>
 
@@ -81,9 +92,18 @@
     <p>Limites : pas de file de retransmission (les relevés envoyés pendant une coupure sont perdus), ni chiffrement ni authentification applicative.</p>
     <h4>4. Traces et preuves</h4>
     <ul>
-      <li><code>reseau/serveur.py</code> (<code>recevoir_message</code>, <code>gerer_client</code>, <code>main</code>) et <code>reseau/client.py</code> (<code>envoyer_message</code>)</li>
-      <li><span class="todo">À compléter : lien vers un commit réseau dont je suis l’auteur</span></li>
-      <li><span class="todo">À compléter : capture du serveur affichant « Message texte reçu de … » et capture de <code>TcpTestSucceeded : True</code></span></li>
+      <li>
+        <code>reseau/serveur.py</code> (<code>recevoir_message</code>, <code>gerer_client</code>, <code>main</code>)
+        et <code>reseau/client.py</code> (<code>envoyer_message</code>) —
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/tree/main/reseau" target="_blank">code sur le dépôt projet</a>
+      </li>
+      <li>
+        Capture du serveur en écoute : messages reçus et enregistrement en MariaDB<br>
+        <img src="image/preuve-serveur-tcp.png" alt="Serveur TCP : Message texte reçu et statistiques enregistrées dans MariaDB" style="max-width:100%; border:1px solid #c9d6d4; border-radius:6px; margin:0.6rem 0;">
+      </li>
+      <li>
+        Port 5000 en écoute sur la VM (vérifié avec <code>ss -ltnp</code>) — voir aussi la capture MariaDB ci-dessous (fiche 3).
+      </li>
     </ul>
   </article>
 
@@ -104,8 +124,19 @@
     <p><strong>Limites honnêtes.</strong> L’installateur ne fait qu’installer et démarrer MariaDB : l’exécution des deux fichiers SQL, la création du compte <code>trafic</code> et celle du <code>.env</code> restent manuelles (guide Debian, sections 4 et 5). Notre bilan parle d’un « script unique qui enchaîne toutes les étapes », ce qui dépasse ce que fait <code>installer.sh</code> : AC23.01 n’est donc que partiellement atteint. De plus, <code>tester_db.py</code> ne fait qu’un <code>COUNT(*)</code> : il ne détecterait pas une migration oubliée, faute de vérifier les six colonnes. Enfin, nous n’avons pas validé un déploiement complet sur une Debian vierge ni l’envoi par <code>scp</code> en conditions réelles.</p>
     <h4>4. Traces et preuves</h4>
     <ul>
-      <li><code>deploiement_debian/installer.sh</code>, <code>init_db.sql</code>, <code>migration_stats.sql</code>, <code>tester_db.py</code> — <span class="todo">À compléter : liens vers chaque fichier et commit dont je suis l’auteur</span></li>
-      <li><span class="todo">À compléter : captures de <code>systemctl is-active mariadb</code>, de <code>tester_db.py</code> (« Connexion à MariaDB réussie ») et d’un <code>SELECT</code> sur <code>statistiques</code></span></li>
+      <li>
+        Scripts de déploiement :
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/tree/main/deploiement_debian" target="_blank">deploiement_debian/</a>
+        (<code>installer.sh</code>, <code>init_db.sql</code>, <code>migration_stats.sql</code>, <code>tester_db.py</code>)
+      </li>
+      <li>
+        MariaDB active et port 5000 en écoute sur la VM Debian<br>
+        <img src="image/preuve-mariadb-active.png" alt="systemctl status mariadb : active (running) et ss -ltnp sur le port 5000" style="max-width:100%; border:1px solid #c9d6d4; border-radius:6px; margin:0.6rem 0;">
+      </li>
+      <li>
+        Preuve d’enregistrement des statistiques : voir la capture serveur (fiche 2) —
+        « Statistiques enregistrées dans MariaDB » après chaque message reçu.
+      </li>
     </ul>
   </article>
 
@@ -126,8 +157,15 @@
     <p><strong>Point à clarifier :</strong> le cahier des charges citait <code>mysql-connector-python</code> ou SQLAlchemy et le bilan parle d’« alignement du connecteur », alors que le code utilise PyMySQL. <span class="todo">À compléter : justifier le choix de PyMySQL ou corriger le bilan</span></p>
     <h4>4. Traces et preuves</h4>
     <ul>
-      <li><code>reseau/serveur.py</code> : <code>lire_configuration_db</code>, <code>enregistrer_statistiques</code></li>
-      <li><span class="todo">À compléter : capture du résultat du <code>SELECT</code> montrant une ligne toutes les 5 s</span></li>
+      <li>
+        <code>reseau/serveur.py</code> : <code>lire_configuration_db</code>, <code>enregistrer_statistiques</code> —
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/reseau/serveur.py" target="_blank">voir le fichier</a>
+      </li>
+      <li>
+        Preuve d’insertion en base : capture serveur (fiche 2) montrant
+        « Statistiques enregistrées dans MariaDB » à chaque relevé (~5 s).
+        Une capture <code>SELECT</code> pourra compléter cette preuve.
+      </li>
     </ul>
   </article>
 
@@ -172,7 +210,12 @@
     <p>Choix d’outils : PyQt6 (zoom, scène graphique), MariaDB imposée par le client, PyMySQL, SSH et <code>scp</code>, Git. Une leçon concrète : l’IA avait introduit une régression (texte des poids devenu blanc) et un conseil réseau faux. Relire ne suffit pas, il faut tester. Côté équipe, nous avons réparti les tâches via le Gantt et gardé un point de retour Git avant la grande réécriture. <span class="todo">À compléter : un exemple de correction que j’ai apportée au README, avec le commit</span></p>
     <h4>4. Traces et preuves</h4>
     <ul>
-      <li>README.md, <code>deploiement_debian/README.md</code>, Bilan_projet.pdf, IAGraphie.pdf — <span class="todo">À compléter : liens du dépôt</span></li>
+      <li>
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/README.md" target="_blank">README.md</a> ·
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/deploiement_debian/README.md" target="_blank">guide Debian</a> ·
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/Bilan_projet.pdf" target="_blank">Bilan_projet.pdf</a> ·
+        <a href="https://github.com/QuantumCommit7/Les_Nameks/blob/main/IAGraphie.pdf" target="_blank">IAGraphie.pdf</a>
+      </li>
     </ul>
   </article>
 
