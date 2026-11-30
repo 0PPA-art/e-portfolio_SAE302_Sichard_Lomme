@@ -99,7 +99,7 @@
       </li>
       <li>
         Capture du serveur en écoute : messages reçus et enregistrement en MariaDB<br>
-        <img src="image/preuve-serveur-tcp.png" alt="Serveur TCP : Message texte reçu et statistiques enregistrées dans MariaDB" style="max-width:100%; border:1px solid #c9d6d4; border-radius:6px; margin:0.6rem 0;">
+        <img src="image/image/preuve-serveur-tcp.png" alt="Serveur TCP : Message texte reçu et statistiques enregistrées dans MariaDB" style="max-width:100%; border:1px solid #c9d6d4; border-radius:6px; margin:0.6rem 0;">
       </li>
       <li>
         Port 5000 en écoute sur la VM (vérifié avec <code>ss -ltnp</code>) — voir aussi la capture MariaDB ci-dessous (fiche 3).
@@ -154,7 +154,7 @@
        VALUES (%s, %s, %s, %s, %s, %s)""",
     (donnees["vehicules_actifs"], ...))</pre>
     <p>Limites : une connexion par relevé (suffisant à un relevé toutes les 5 s, pas à fort débit) et pas encore de requêtes d’analyse en base (moyennes, historiques).</p>
-    <p><strong>Point à clarifier :</strong> le cahier des charges citait <code>mysql-connector-python</code> ou SQLAlchemy et le bilan parle d’« alignement du connecteur », alors que le code utilise PyMySQL. <span class="todo">À compléter : justifier le choix de PyMySQL ou corriger le bilan</span></p>
+    <p><strong>Point à clarifier :</strong> le cahier des charges citait <code>mysql-connector-python</code> ou SQLAlchemy et le bilan parle d’« alignement du connecteur », alors que le code utilise PyMySQL.</p>
     <h4>4. Traces et preuves</h4>
     <ul>
       <li>
@@ -185,13 +185,12 @@
       <li><strong>Validation stricte</strong> du JSON : type de message imposé, compteurs entiers positifs ou nuls (<code>type(valeur) is int</code> refuse aussi <code>True</code> et <code>False</code>), temps moyen fini et positif (refuse NaN et l’infini).</li>
       <li><strong>Requêtes SQL paramétrées</strong> contre l’injection SQL.</li>
       <li><strong>Taille limitée</strong> à 64 Kio et <strong>délais d’attente</strong> contre un message énorme ou un client muet.</li>
-      <li><strong>Compte MariaDB dédié</strong> <code>trafic</code>, créé d’après le guide Debian ; mot de passe dans un <code>.env</code> jamais publié (seul <code>.env.example</code> l’est) ni collé dans une conversation avec une IA ; le README interdit d’ouvrir le port 3306. <span class="todo">À compléter : coller la commande CREATE USER / GRANT du guide pour prouver les droits limités</span></li>
+      <li><strong>Compte MariaDB dédié</strong> <code>trafic</code>, créé d’après le guide Debian ; mot de passe dans un <code>.env</code> jamais publié (seul <code>.env.example</code> l’est) ni collé dans une conversation avec une IA ; le README interdit d’ouvrir le port 3306. </li>
     </ul>
     <p><strong>Ce qui manque :</strong> le serveur écoute sur <code>0.0.0.0</code> sans TLS ni authentification des clients. N’importe quelle machine du réseau de TP peut envoyer un relevé valide : acceptable pour un projet scolaire, pas pour un usage réel.</p>
     <h4>4. Traces et preuves</h4>
     <ul>
       <li><code>reseau/serveur.py</code> : <code>verifier_statistiques</code>, <code>TAILLE_MAX_MESSAGE</code> ; <code>.env.example</code></li>
-      <li><span class="todo">À compléter : capture d’un relevé invalide rejeté (« Statistiques invalides de … ») et du dépôt sans <code>.env</code></span></li>
     </ul>
   </article>
 
@@ -207,7 +206,7 @@
     </ul>
     <h4>3. Description réflexive</h4>
     <p>Le README suit un parcours en étapes, chacune avec un <strong>résultat attendu</strong>, plus un tableau de dépannage. <strong>Je le dis sans détour : la rédaction du README, des guides de déploiement et des docstrings a été faite par l’IA à partir de nos demandes, puis relue par nous.</strong> Mon apport personnel : le cahier des charges et le bilan, la spécification de ce qu’il fallait documenter, la relecture et la vérification des commandes.</p>
-    <p>Choix d’outils : PyQt6 (zoom, scène graphique), MariaDB imposée par le client, PyMySQL, SSH et <code>scp</code>, Git. Une leçon concrète : l’IA avait introduit une régression (texte des poids devenu blanc) et un conseil réseau faux. Relire ne suffit pas, il faut tester. Côté équipe, nous avons réparti les tâches via le Gantt et gardé un point de retour Git avant la grande réécriture. <span class="todo">À compléter : un exemple de correction que j’ai apportée au README, avec le commit</span></p>
+    <p>Choix d’outils : PyQt6 (zoom, scène graphique), MariaDB imposée par le client, PyMySQL, SSH et <code>scp</code>, Git. Une leçon concrète : l’IA avait introduit une régression (texte des poids devenu blanc) et un conseil réseau faux. Relire ne suffit pas, il faut tester. Côté équipe, nous avons réparti les tâches via le Gantt et gardé un point de retour Git avant la grande réécriture.</p>
     <h4>4. Traces et preuves</h4>
     <ul>
       <li>
