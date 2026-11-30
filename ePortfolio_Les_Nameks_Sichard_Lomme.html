@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio de compétences — SAÉ 3.02 Les_Nameks — Lommé Sichard</title>
+<!-- Feuille de styles externe (police Calibri, fond blanc, contours colorés) -->
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<main>
+
+<!-- ============================================================
+     EN-TÊTE DU PORTFOLIO
+     Balises : <header>, <h1>, <p class="sub">, <nav>
+     ============================================================ -->
+<header>
+  <h1>Portfolio de compétences</h1>
+  <p class="sub">SAÉ 3.02 · R3.09 — Les_Nameks, simulateur de trafic pour véhicules d’urgence</p>
+  <p class="sub"><strong>Lommé Sichard</strong>, BUT2 R&amp;T, IUT de Colmar · binôme : Nathan Schneider Fetique · <a href="https://github.com/QuantumCommit7/Les_Nameks">dépôt GitHub</a></p>
+  <!-- Menu de navigation interne (ancres vers les sections) -->
+  <nav>
+    <a href="#projet">Projet et rôle</a>
+    <a href="#f1">Cahier des charges</a>
+    <a href="#f2">Réseau TCP</a>
+    <a href="#f3">MariaDB et déploiement</a>
+    <a href="#f4">Accès aux données</a>
+    <a href="#f5">Sécurité</a>
+    <a href="#f6">Documentation et équipe</a>
+    <a href="#bilan">Bilan</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<!-- Image d’illustration principale (héro) sous l’en-tête -->
+<img src="bg-police.png" alt="Illustration : véhicule de police et voiture à un carrefour" class="hero-img">
+
+<!-- ============================================================
+     SECTION : LE PROJET ET MON RÔLE
+     Balise : <section id="projet">
+     Contenu : présentation du client, livrable, répartition des tâches, note IA
+     ============================================================ -->
+<section id="projet">
+  <h2>Le projet et mon rôle</h2>
+  <p>Un client fictif, M. Frédéric Drouhin (régulation des déplacements des véhicules d’urgence), veut gagner du temps face aux feux, aux voies difficiles et au manque d’aide à la décision. Nous avons livré un simulateur : graphe pondéré, plus court chemin (Dijkstra), véhicules et feux animés dans une interface PyQt6, puis six statistiques envoyées toutes les 5 secondes en TCP à un serveur Python sur une VM Debian qui les enregistre dans MariaDB.</p>
+  <p><strong>Ma part (Gantt du cahier des charges) :</strong> cahier des charges et cadrage, MariaDB, VM et statistiques, documentation, tests et intégration, finalisation. <strong>Part de Nathan :</strong> dépôt GitHub, graphe, Dijkstra, interface graphique, tests et débogage. Part exacte sur le code réseau : <span class="todo">À compléter</span></p>
+  <!-- Note de transparence sur l’usage de l’IA -->
+  <div class="note"><strong>Transparence sur l’IA.</strong> Nos fondations (graphe, Dijkstra, véhicules, premiers feux, sockets, base de données) sont de nous. La phase finale (simplification du code, plusieurs fonctionnalités, docstrings, README et guides de déploiement) a été largement produite par l’IA (Claude et ChatGPT) à partir de nos demandes, puis relue et testée par nous, comme le détaille notre IAGraphie. Chaque fiche dit ce qui est de mon fait.</div>
+</section>
+
+<!-- ============================================================
+     FICHES DE COMPÉTENCES (timeline)
+     Conteneur : <div class="route">
+     Chaque fiche = <article id="f1"> … <article id="f6">
+     Structure d’une fiche (matrice imposée) :
+       1. Contexte et situation professionnelle  → <h4>
+       2. Apprentissages critiques ciblés        → <h4> + <ul>
+       3. Description réflexive                  → <h4> + <p>
+       4. Traces et preuves                      → <h4> + <ul>
+     ============================================================ -->
+<h2>Fiches de compétences</h2>
+<div class="route">
+
+  <!-- ---------- FICHE 1 : Cahier des charges ----------
+       Balise : <article id="f1">
+       AC / CE : AC22.05 · AC23.02 · CE3.01
+       Couleur de contour (CSS) : bleu (#2b6cb0)
+  -->
+  <article id="f1">
+    <h3>Du besoin client au cahier des charges</h3>
+    <p class="tags">AC22.05 · AC23.02 · CE3.01</p>
+    <img src="bg-feux.png" alt="Schéma des feux de circulation" class="section-img">
+    <h4>1. Contexte et situation professionnelle</h4>
+    <p>Septembre 2026 : transformer le besoin du client en un cahier des charges exploitable, priorisé et planifié.</p>
+    <h4>2. Apprentissages critiques ciblés</h4>
+    <ul>
+      <li><strong>AC22.05</strong> — <em>« Capacité à questionner un cahier des charges RT »</em></li>
+      <li><strong>AC23.02</strong> — <em>« Développer une application à partir d’un cahier des charges donné, pour le Web ou les périphériques mobiles »</em></li>
+      <li><strong>CE3.01</strong> — <em>« en étant à l’écoute des besoins du client »</em></li>
+    </ul>
+    <p>Le lien : j’ai structuré la problématique, les objectifs et les contraintes (Python 3.11+, Debian 12-13, MariaDB), puis j’ai suivi leur respect jusqu’au rendu.</p>
+    <h4>3. Description réflexive</h4>
+    <p>J’ai fait une priorisation <strong>MoSCoW</strong> de 10 fonctionnalités (complexité de 1 à 5, coût en heures, répartition à deux) : 90 h hors « Won’t have », soit 45 h par étudiant, et un Gantt du 9 septembre au 15 novembre 2026. La priorisation nous a protégés : les deux « Won’t have » ont été écartés sans débat et la charge réelle est restée proche du prévu (environ 1 h d’écart par étudiant selon notre bilan).</p>
+    <p>Ce qui a moins bien marché : le document est resté <strong>incomplet</strong> (il contient encore « NetworkX (à trouver autre chose) »). Il prévoyait une application locale sans dépendance réseau, alors que nous avons construit un client/serveur avec une VM : notre bilan reconnaît que cet écart d’architecture, comme celui du connecteur SQL, a été repéré <strong>tardivement</strong>. L’« anticipation des zones de trafic dense » (Should have) n’a pas été réalisée, et le fond de carte ajouté sans être demandé a coûté un commit le 15 novembre. Leçon : revérifier le cahier des charges à chaque jalon, et y fixer dès le départ l’architecture réseau.</p>
+    <h4>4. Traces et preuves</h4>
+    <ul>
+      <li>Cahier des charges Les Nameks (tableau MoSCoW, Gantt) et Bilan_projet.pdf (tableaux prévu/réel, analyse des écarts) — <span class="todo">À compléter : liens vers les fichiers du dépôt</span></li>
+      <li><span class="todo">À compléter : compte rendu hebdomadaire ou commit montrant une mise à jour du cahier des charges</span></li>
+    </ul>
+  </article>
+
+  <!-- ---------- FICHE 2 : Réseau TCP client/serveur ----------
+       Balise : <article id="f2">
+       AC : AC23.03
+       Couleur de contour (CSS) : bleu (#2b6cb0)
+  -->
+  <article id="f2">
+    <h3>Un protocole réseau pour une application client/serveur</h3>
+    <p class="tags">AC23.03</p>
+    <h4>1. Contexte et situation professionnelle</h4>
+    <p>Envoyer les statistiques de la simulation à un serveur sur VM Debian, sans jamais bloquer l’interface graphique.</p>
+    <h4>2. Apprentissage critique ciblé</h4>
+    <p><strong>AC23.03</strong> — <em>« Utiliser un protocole réseau pour programmer une application client/serveur »</em>. Réalisé avec TCP et les sockets Python (<code>reseau/client.py</code>, <code>reseau/serveur.py</code>, port 5000).</p>
+    <h4>3. Description réflexive</h4>
+    <p>Le client ouvre une connexion, envoie <strong>un objet JSON UTF-8 terminé par un saut de ligne</strong>, puis ferme. Le serveur lance un thread par client. Difficulté typique de TCP : il livre un flux, pas des messages, donc on lit en boucle avec une taille maximale.</p>
+    <pre>while b"\n" not in donnees:
+    morceau = connexion.recv(4096)
+    if not morceau:
+        break  # le client a fermé la connexion
+    donnees += morceau
+    if len(donnees) > TAILLE_MAX_MESSAGE:
+        raise ValueError("message trop long (64 Kio maximum)")</pre>
+    <p>Autres choix : délai de 10 s côté serveur, de 3 s côté client, et un verrou dans l’interface pour un seul envoi à la fois, dans un thread. En mode NAT de VirtualBox la VM n’est pas joignable depuis un autre poste : il faut l’« Accès par pont » et la variable <code>NAMEKS_SERVER_HOST</code>. Notre IAGraphie note que l’IA avait d’abord conseillé un réglage NAT avec 127.0.0.1 qui ne fonctionnait pas.</p>
+    <p>Limites : pas de file de retransmission (les relevés envoyés pendant une coupure sont perdus), ni chiffrement ni authentification applicative.</p>
+    <h4>4. Traces et preuves</h4>
+    <ul>
+      <li><code>reseau/serveur.py</code> (<code>recevoir_message</code>, <code>gerer_client</code>, <code>main</code>) et <code>reseau/client.py</code> (<code>envoyer_message</code>)</li>
+      <li><span class="todo">À compléter : lien vers un commit réseau dont je suis l’auteur</span></li>
+      <li><span class="todo">À compléter : capture du serveur affichant « Message texte reçu de … » et capture de <code>TcpTestSucceeded : True</code></span></li>
+    </ul>
+  </article>
+
+  <!-- ---------- FICHE 3 : MariaDB et déploiement VM ----------
+       Balise : <article id="f3">
+       AC : AC23.04 · AC23.01 · AC21.03
+       Couleur de contour (CSS) : violet (#6b46c1)
+  -->
+  <article id="f3">
+    <h3>Installer MariaDB, scripter le déploiement sur VM</h3>
+    <p class="tags">AC23.04 · AC23.01 · AC21.03</p>
+    <h4>1. Contexte et situation professionnelle</h4>
+    <p>Préparer une VM Debian pour que le serveur enregistre les statistiques : MariaDB, compte dédié, table, configuration.</p>
+    <h4>2. Apprentissages critiques ciblés</h4>
+    <ul>
+      <li><strong>AC23.04</strong> — <em>« Installer, administrer un système de gestion de données »</em></li>
+      <li><strong>AC23.01</strong> — <em>« Automatiser l’administration système avec des scripts »</em></li>
+      <li><strong>AC21.03</strong> — <em>« Déployer des postes clients et des solutions virtualisées adaptées à une situation donnée »</em></li>
+    </ul>
+    <h4>3. Description réflexive</h4>
+    <p>Quatre fichiers font le travail. <code>installer.sh</code> (Bash, <code>set -euo pipefail</code>) vérifie qu’on est sur Debian ou un dérivé et que <code>sudo</code> ou root est disponible, puis installe <code>mariadb-server</code>, <code>python3-pymysql</code> et <code>python3-venv</code>, active MariaDB et contrôle qu’il est actif. <code>init_db.sql</code> crée la base <code>simulation_trafic</code> (utf8mb4) et la table <code>statistiques</code> avec un identifiant, une date de mesure et trois compteurs. <code>migration_stats.sql</code> ajoute les trois autres mesures (<code>temps_moyen_trajet</code>, <code>vehicules_attente_feu</code>, <code>vehicules_bouchon</code>) seulement si elles manquent, par une procédure temporaire qui interroge <code>information_schema</code> : on peut la rejouer sans erreur ni perte de données, et elle ne dépend pas de <code>ADD COLUMN IF NOT EXISTS</code>, absent de certaines versions de MariaDB. <code>tester_db.py</code> lit le <code>.env</code> (en réutilisant <code>lire_configuration_db</code> de <code>serveur.py</code>), se connecte, compte les lignes de <code>statistiques</code> et traduit les erreurs 1045 et 2003 en conseils clairs. Les paramètres de connexion restent dans un <code>.env</code> séparé du code.</p>
+    <p>Difficultés (d’après notre bilan) : erreur MariaDB <strong>1045</strong>, <code>.env</code> absent, <strong>migration oubliée</strong> et <strong>fins de ligne Windows</strong> qui cassent un script shell sous Debian. Ces incidents ont guidé la conception : <code>tester_db.py</code> distingue 1045 (droits) de 2003 (service injoignable), et la migration est rejouable. Leçon : une installation « qui marche chez moi » ne prouve rien, il faut des étapes rejouables et un test.</p>
+    <p><strong>Limites honnêtes.</strong> L’installateur ne fait qu’installer et démarrer MariaDB : l’exécution des deux fichiers SQL, la création du compte <code>trafic</code> et celle du <code>.env</code> restent manuelles (guide Debian, sections 4 et 5). Notre bilan parle d’un « script unique qui enchaîne toutes les étapes », ce qui dépasse ce que fait <code>installer.sh</code> : AC23.01 n’est donc que partiellement atteint. De plus, <code>tester_db.py</code> ne fait qu’un <code>COUNT(*)</code> : il ne détecterait pas une migration oubliée, faute de vérifier les six colonnes. Enfin, nous n’avons pas validé un déploiement complet sur une Debian vierge ni l’envoi par <code>scp</code> en conditions réelles.</p>
+    <h4>4. Traces et preuves</h4>
+    <ul>
+      <li><code>deploiement_debian/installer.sh</code>, <code>init_db.sql</code>, <code>migration_stats.sql</code>, <code>tester_db.py</code> — <span class="todo">À compléter : liens vers chaque fichier et commit dont je suis l’auteur</span></li>
+      <li><span class="todo">À compléter : captures de <code>systemctl is-active mariadb</code>, de <code>tester_db.py</code> (« Connexion à MariaDB réussie ») et d’un <code>SELECT</code> sur <code>statistiques</code></span></li>
+    </ul>
+  </article>
+
+  <!-- ---------- FICHE 4 : Accès aux données ----------
+       Balise : <article id="f4">
+       AC : AC23.05
+       Couleur de contour (CSS) : violet (#6b46c1)
+  -->
+  <article id="f4">
+    <h3>Accéder aux données depuis l’application</h3>
+    <p class="tags">AC23.05</p>
+    <h4>1. Contexte et situation professionnelle</h4>
+    <p>Chaque relevé reçu doit être stocké pour pouvoir calculer des statistiques ensuite.</p>
+    <h4>2. Apprentissage critique ciblé</h4>
+    <p><strong>AC23.05</strong> — <em>« Accéder à un ensemble de données depuis une application et/ou un site web »</em></p>
+    <h4>3. Description réflexive</h4>
+    <p>La fonction <code>enregistrer_statistiques</code> ouvre une connexion <strong>PyMySQL</strong>, insère une ligne avec une requête <strong>paramétrée</strong>, fait un <code>commit()</code>, puis ferme la connexion dans un <code>finally</code>. Une erreur MariaDB est affichée (code d’erreur, jamais le mot de passe) sans arrêter le serveur.</p>
+    <pre>curseur.execute(
+    """INSERT INTO statistiques (vehicules_actifs, ...)
+       VALUES (%s, %s, %s, %s, %s, %s)""",
+    (donnees["vehicules_actifs"], ...))</pre>
+    <p>Limites : une connexion par relevé (suffisant à un relevé toutes les 5 s, pas à fort débit) et pas encore de requêtes d’analyse en base (moyennes, historiques).</p>
+    <p><strong>Point à clarifier :</strong> le cahier des charges citait <code>mysql-connector-python</code> ou SQLAlchemy et le bilan parle d’« alignement du connecteur », alors que le code utilise PyMySQL. <span class="todo">À compléter : justifier le choix de PyMySQL ou corriger le bilan</span></p>
+    <h4>4. Traces et preuves</h4>
+    <ul>
+      <li><code>reseau/serveur.py</code> : <code>lire_configuration_db</code>, <code>enregistrer_statistiques</code></li>
+      <li><span class="todo">À compléter : capture du résultat du <code>SELECT</code> montrant une ligne toutes les 5 s</span></li>
+    </ul>
+  </article>
+
+  <!-- ---------- FICHE 5 : Sécurité ----------
+       Balise : <article id="f5">
+       AC / CE : CE3.05 · CE1.02 · AC24.01Cyber · AC24.03Cyber
+       Couleur de contour (CSS) : orange (#c05621)
+  -->
+  <article id="f5">
+    <h3>Intégrer la sécurité dans un service réseau</h3>
+    <p class="tags">CE3.05 · CE1.02 · AC24.01Cyber · AC24.03Cyber (parcours Cyber)</p>
+    <h4>1. Contexte et situation professionnelle</h4>
+    <p>Un serveur qui écoute sur le réseau et écrit en base doit se protéger des messages mal formés ou malveillants.</p>
+    <h4>2. Apprentissages critiques ciblés</h4>
+    <ul>
+      <li><strong>CE3.05</strong> — <em>« en intégrant les problématiques de sécurité »</em> ; <strong>CE1.02</strong> — <em>« en respectant les principes fondamentaux de la sécurité informatique »</em></li>
+      <li><strong>AC24.01Cyber</strong> — <em>« Connaître et utiliser les bonnes pratiques et les recommandations de cybersécurité »</em></li>
+      <li><strong>AC24.03Cyber</strong> — <em>« Sécuriser les services »</em></li>
+    </ul>
+    <h4>3. Description réflexive</h4>
+    <ul>
+      <li><strong>Validation stricte</strong> du JSON : type de message imposé, compteurs entiers positifs ou nuls (<code>type(valeur) is int</code> refuse aussi <code>True</code> et <code>False</code>), temps moyen fini et positif (refuse NaN et l’infini).</li>
+      <li><strong>Requêtes SQL paramétrées</strong> contre l’injection SQL.</li>
+      <li><strong>Taille limitée</strong> à 64 Kio et <strong>délais d’attente</strong> contre un message énorme ou un client muet.</li>
+      <li><strong>Compte MariaDB dédié</strong> <code>trafic</code>, créé d’après le guide Debian ; mot de passe dans un <code>.env</code> jamais publié (seul <code>.env.example</code> l’est) ni collé dans une conversation avec une IA ; le README interdit d’ouvrir le port 3306. <span class="todo">À compléter : coller la commande CREATE USER / GRANT du guide pour prouver les droits limités</span></li>
+    </ul>
+    <p><strong>Ce qui manque :</strong> le serveur écoute sur <code>0.0.0.0</code> sans TLS ni authentification des clients. N’importe quelle machine du réseau de TP peut envoyer un relevé valide : acceptable pour un projet scolaire, pas pour un usage réel.</p>
+    <h4>4. Traces et preuves</h4>
+    <ul>
+      <li><code>reseau/serveur.py</code> : <code>verifier_statistiques</code>, <code>TAILLE_MAX_MESSAGE</code> ; <code>.env.example</code></li>
+      <li><span class="todo">À compléter : capture d’un relevé invalide rejeté (« Statistiques invalides de … ») et du dépôt sans <code>.env</code></span></li>
+    </ul>
+  </article>
+
+  <!-- ---------- FICHE 6 : Documentation et travail en équipe ----------
+       Balise : <article id="f6">
+       AC / CE : CE3.02 · CE3.04 · AC21.06
+       Couleur de contour (CSS) : orange (#c05621)
+  -->
+  <article id="f6">
+    <h3>Documenter, choisir ses outils, travailler en équipe</h3>
+    <p class="tags">CE3.02 · CE3.04 · AC21.06</p>
+    <h4>1. Contexte et situation professionnelle</h4>
+    <p>Le projet devait pouvoir être installé par un groupe qui ne le connaît pas : README, guide Debian, variante à deux VM.</p>
+    <h4>2. Apprentissages critiques ciblés</h4>
+    <ul>
+      <li><strong>CE3.02</strong> — <em>« en documentant le travail réalisé »</em> ; <strong>CE3.04</strong> — <em>« en choisissant les outils de développement adaptés »</em></li>
+      <li><strong>AC21.06</strong> — <em>« Travailler en équipe pour développer ses compétences professionnelles »</em></li>
+    </ul>
+    <h4>3. Description réflexive</h4>
+    <p>Le README suit un parcours en étapes, chacune avec un <strong>résultat attendu</strong>, plus un tableau de dépannage. <strong>Je le dis sans détour : la rédaction du README, des guides de déploiement et des docstrings a été faite par l’IA à partir de nos demandes, puis relue par nous.</strong> Mon apport personnel : le cahier des charges et le bilan, la spécification de ce qu’il fallait documenter, la relecture et la vérification des commandes.</p>
+    <p>Choix d’outils : PyQt6 (zoom, scène graphique), MariaDB imposée par le client, PyMySQL, SSH et <code>scp</code>, Git. Une leçon concrète : l’IA avait introduit une régression (texte des poids devenu blanc) et un conseil réseau faux. Relire ne suffit pas, il faut tester. Côté équipe, nous avons réparti les tâches via le Gantt et gardé un point de retour Git avant la grande réécriture. <span class="todo">À compléter : un exemple de correction que j’ai apportée au README, avec le commit</span></p>
+    <h4>4. Traces et preuves</h4>
+    <ul>
+      <li>README.md, <code>deploiement_debian/README.md</code>, Bilan_projet.pdf, IAGraphie.pdf — <span class="todo">À compléter : liens du dépôt</span></li>
+    </ul>
+  </article>
+
+</div><!-- fin de .route (timeline des fiches) -->
+
+<!-- ============================================================
+     SECTION BILAN / AUTO-ÉVALUATION
+     Balise : <section id="bilan">
+     Contient le tableau d’auto-évaluation + le bilan réflexif
+     ============================================================ -->
+<section id="bilan">
+  <h2>Auto-évaluation</h2>
+  <div class="wrap">
+    <table>
+      <tr><th>AC / CE</th><th>Niveau revendiqué</th><th>Pourquoi</th></tr>
+      <tr><td>AC22.05, AC23.02, CE3.01</td><td>Acquis avec réserves</td><td>Cahier des charges rédigé et suivi, mais écarts détectés tardivement et un seul échange client</td></tr>
+      <tr><td>AC23.03</td><td>Acquis</td><td>Protocole TCP, threads, délais, validation <span class="todo">à ajuster selon ma part de code</span></td></tr>
+      <tr><td>AC23.04, AC21.03 ; AC23.01</td><td>Acquis avec réserves ; AC23.01 en cours d’acquisition</td><td>Schéma, migration rejouable et test de connexion opérationnels ; l’installateur ne couvre que l’installation du service ; déploiement sur machine vierge non validé</td></tr>
+      <tr><td>AC23.05</td><td>Acquis</td><td>Insertion paramétrée et gestion d’erreurs, peu d’analyse SQL</td></tr>
+      <tr><td>CE3.05, CE1.02, AC24.01/03Cyber</td><td>Acquis avec réserves</td><td>Validation, requêtes paramétrées, compte limité ; ni TLS ni authentification</td></tr>
+      <tr><td>CE3.02, CE3.04, AC21.06</td><td>Acquis avec réserves</td><td>Documentation complète mais en grande partie rédigée par l’IA</td></tr>
+    </table>
+  </div>
+
+  <h2>Bilan réflexif</h2>
+  <p><strong>Appris :</strong> rendre un besoin flou mesurable (MoSCoW, heures, planning) ; comprendre qu’une connexion TCP livre un flux et non des messages ; distinguer « ça marche chez moi » de « ça se déploie » ; valider ce qu’on reçoit avant de l’écrire en base.</p>
+  <p><strong>Pas de moi :</strong> graphe, Dijkstra, véhicules et interface sont le travail de mon binôme ; simplification du code, plusieurs fonctionnalités de la phase finale, docstrings et README ont été produits avec l’IA, puis relus et validés par nous.</p>
+  <p><strong>Non validé :</strong> déploiement sur Debian vierge, interface sous Linux, <code>scp</code> vers une VM en conditions réelles, tous les cas visuels de déplacement des véhicules.</p>
+  <p><strong>Si je recommençais :</strong> vérifier la conformité au cahier des charges à chaque jalon, préparer le déploiement sur machine vierge dès le milieu du projet, protéger le périmètre avant d’ajouter des fonctions non demandées, tenir des comptes rendus hebdomadaires plus réguliers.</p>
+</section>
+
+<!-- ============================================================
+     SOURCES ET RÉFÉRENCES
+     Balise : <section id="sources">
+     ============================================================ -->
+<section id="sources">
+  <h2>Sources et références</h2>
+  <ul>
+    <li><strong>Référentiel BUT Réseaux &amp; Télécommunications</strong> — libellés des Apprentissages Critiques (AC) et Compétences (CE) fournis en cours (IUT de Colmar).</li>
+    <li><strong>Cahier des charges Les Nameks</strong> — Sichard &amp; Schneider Fetique, septembre 2026 (SAÉ 3.02 / R3.09).</li>
+    <li><strong>Dépôt GitHub du projet</strong> — <a href="https://github.com/QuantumCommit7/Les_Nameks">https://github.com/QuantumCommit7/Les_Nameks</a></li>
+    <li><strong>Documentation Python</strong> — module <code>socket</code> (client/serveur TCP), documentation officielle Python 3.</li>
+    <li><strong>MariaDB / PyMySQL</strong> — documentation officielle MariaDB et bibliothèque PyMySQL pour les connexions et requêtes paramétrées.</li>
+    <li><strong>PyQt6</strong> — documentation Qt for Python (interface graphique, scène graphique).</li>
+    <li><strong>Guide de construction du e-portfolio</strong> — document pédagogique IUT de Colmar (« Construction de votre portfolio de compétences »).</li>
+    <li><strong>IAGraphie et Bilan_projet.pdf</strong> — documents produits par l’équipe (transparence sur l’usage de l’IA et analyse des écarts prévu/réel).</li>
+  </ul>
+</section>
+
+<!-- Pied de page -->
+<footer>
+  Libellés des AC issus du référentiel R&amp;T fourni en cours. Portfolio rédigé en novembre 2026 pour la SAÉ 3.02.
+</footer>
+
+</main>
+</body>
+</html>
