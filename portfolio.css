@@ -369,3 +369,43 @@ footer {
     max-width: 220px;
   }
 }
+
+/* ===== Preuves : grille texte à gauche / image à droite ===== */
+.preuve {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* texte | image */
+  gap: 1rem 1.25rem;
+  align-items: start;
+  margin: 0.8rem 0 1.2rem;
+  padding: 0.9rem 1rem;
+  background: #f8fafa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.preuve-texte {
+  min-width: 0; /* évite le débordement en grid */
+}
+
+.preuve-texte p {
+  margin: 0.35rem 0;
+}
+
+.preuve-img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: block;
+  background: #fff;
+}
+
+/* Mobile : une seule colonne (texte puis image) */
+@media (max-width: 700px) {
+  .preuve {
+    grid-template-columns: 1fr;
+  }
+}
