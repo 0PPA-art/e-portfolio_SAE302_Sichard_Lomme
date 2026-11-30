@@ -97,12 +97,15 @@
         et <code>reseau/client.py</code> (<code>envoyer_message</code>) —
         <a href="https://github.com/QuantumCommit7/Les_Nameks/tree/main/reseau" target="_blank">code sur le dépôt projet</a>
       </li>
-      <li>
-        Capture du serveur en écoute : messages reçus et enregistrement en MariaDB<br>
-        <img src="image/preuve-serveur-tcp.png" alt="Serveur TCP : Message texte reçu et statistiques enregistrées dans MariaDB" style="max-width:100%; border:1px solid #c9d6d4; border-radius:6px; margin:0.6rem 0;">
-      </li>
-      <li>
-        Port 5000 en écoute sur la VM (vérifié avec <code>ss -ltnp</code>) — voir aussi la capture MariaDB ci-dessous (fiche 3).
+      <li style="list-style:none; margin-left:-1.25rem;">
+        <div class="preuve">
+          <div class="preuve-texte">
+            <p><strong>Capture du serveur TCP</strong></p>
+            <p>Serveur en écoute sur le port 5000. Messages reçus depuis le client (192.168.1.131) et enregistrement des statistiques dans MariaDB à chaque relevé.</p>
+            <p>Port 5000 vérifié aussi avec <code>ss -ltnp</code> (voir fiche 3).</p>
+          </div>
+          <img class="preuve-img" src="image/preuve-serveur-tcp.png" alt="Serveur TCP : Message texte reçu et statistiques enregistrées dans MariaDB">
+        </div>
       </li>
     </ul>
   </article>
@@ -129,13 +132,16 @@
         <a href="https://github.com/QuantumCommit7/Les_Nameks/tree/main/deploiement_debian" target="_blank">deploiement_debian/</a>
         (<code>installer.sh</code>, <code>init_db.sql</code>, <code>migration_stats.sql</code>, <code>tester_db.py</code>)
       </li>
-      <li>
-        MariaDB active et port 5000 en écoute sur la VM Debian<br>
-        <img src="image/preuve-mariadb-active.png" alt="systemctl status mariadb : active (running) et ss -ltnp sur le port 5000" style="max-width:100%; border:1px solid #c9d6d4; border-radius:6px; margin:0.6rem 0;">
-      </li>
-      <li>
-        Preuve d’enregistrement des statistiques : voir la capture serveur (fiche 2) —
-        « Statistiques enregistrées dans MariaDB » après chaque message reçu.
+      <li style="list-style:none; margin-left:-1.25rem;">
+        <div class="preuve">
+          <div class="preuve-texte">
+            <p><strong>MariaDB active + port 5000</strong></p>
+            <p><code>systemctl status mariadb</code> : service <em>active (running)</em>.</p>
+            <p><code>ss -ltnp</code> : le serveur Python écoute bien sur <code>192.168.1.41:5000</code>.</p>
+            <p>Preuve d’enregistrement : voir aussi la capture serveur (fiche 2) — « Statistiques enregistrées dans MariaDB ».</p>
+          </div>
+          <img class="preuve-img" src="image/preuve-mariadb-active.png" alt="systemctl status mariadb : active (running) et ss -ltnp sur le port 5000">
+        </div>
       </li>
     </ul>
   </article>
