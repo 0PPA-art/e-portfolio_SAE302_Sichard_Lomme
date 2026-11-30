@@ -1,14 +1,14 @@
-/* ===== Variables & thème ===== */
+/* ===== Variables & thème clair (fond blanc / texte noir) ===== */
 :root {
-  --bg: #f6f8f7;
+  --bg: #ffffff;
   --card: #ffffff;
-  --fg: #1b2a2e;
-  --mute: #55666a;
-  --line: #c9d6d4;
+  --fg: #111111;
+  --mute: #555555;
+  --line: #d0d5d4;
   --acc: #1f6f78;
   --todo-bg: #fff3d6;
   --todo-fg: #7a4b00;
-  --code: #eaf0ef;
+  --code: #f4f6f6;
 
   /* Couleurs des sections (inspirées du guide portfolio) */
   --c-projet: #1f6f78;
@@ -25,32 +25,6 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #101a1c;
-    --card: #172427;
-    --fg: #e6eeee;
-    --mute: #9fb2b4;
-    --line: #2e4346;
-    --acc: #58b9c4;
-    --todo-bg: #3a2d10;
-    --todo-fg: #f2c777;
-    --code: #0d1618;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #101a1c;
-  --card: #172427;
-  --fg: #e6eeee;
-  --mute: #9fb2b4;
-  --line: #2e4346;
-  --acc: #58b9c4;
-  --todo-bg: #3a2d10;
-  --todo-fg: #f2c777;
-  --code: #0d1618;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -59,28 +33,14 @@ html {
   scroll-padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* ===== Corps & police Calibri ===== */
+/* ===== Corps : fond blanc, texte noir, police Calibri ===== */
 body {
   margin: 0;
-  background-color: var(--bg);
-  background-image:
-    linear-gradient(180deg, rgba(246, 248, 247, 0.92) 0%, rgba(246, 248, 247, 0.97) 100%),
-    url("bg-police.png");
-  background-size: cover;
-  background-attachment: fixed;
-  background-position: center top;
-  color: var(--fg);
+  background-color: #ffffff;
+  color: #111111;
   font-family: Calibri, "Segoe UI", Candara, "DejaVu Sans", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
-}
-
-@media (prefers-color-scheme: dark) {
-  body {
-    background-image:
-      linear-gradient(180deg, rgba(16, 26, 28, 0.94) 0%, rgba(16, 26, 28, 0.97) 100%),
-      url("bg-police.png");
-  }
 }
 
 h1, h2, h3, h4 {
@@ -88,6 +48,7 @@ h1, h2, h3, h4 {
   line-height: 1.25;
   margin: 0;
   font-weight: 600;
+  color: #111111;
 }
 
 main {
@@ -154,10 +115,12 @@ h2 {
   margin: 2.5rem 0 1rem;
   padding-bottom: 0.35rem;
   border-bottom: 2px solid var(--line);
+  color: #111111;
 }
 
 p {
   margin: 0.5rem 0;
+  color: #111111;
 }
 
 /* ===== Éléments utilitaires ===== */
@@ -171,7 +134,7 @@ p {
 }
 
 .note {
-  background: var(--card);
+  background: #f8fafa;
   border: 1px solid var(--line);
   border-left: 5px solid var(--acc);
   padding: 0.75rem 1.1rem;
@@ -181,7 +144,7 @@ p {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-/* ===== Timeline des fiches ===== */
+/* partie pour la chronologie*/
 .route {
   position: relative;
   margin-left: 0.6rem;
@@ -191,7 +154,7 @@ p {
 
 .route article {
   position: relative;
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 1.15rem 1.3rem;
@@ -212,12 +175,12 @@ p {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--bg);
+  background: #ffffff;
   border: 3px solid var(--acc);
   z-index: 1;
 }
 
-/* Contours colorés par fiche (même logique que le guide) */
+/* Contours colorés par fiche */
 #f1 {
   border-left: 5px solid var(--c-f1);
 }
@@ -260,9 +223,9 @@ p {
   border-color: var(--c-f6);
 }
 
-/* Section projet */
+
 #projet {
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-left: 5px solid var(--c-projet);
   border-radius: 8px;
@@ -271,9 +234,8 @@ p {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-/* Bilan */
 #bilan {
-  background: var(--card);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-left: 5px solid var(--c-bilan);
   border-radius: 8px;
@@ -285,7 +247,7 @@ p {
 h3 {
   font-size: 1.2rem;
   margin-bottom: 0.25rem;
-  color: var(--fg);
+  color: #111111;
 }
 
 .tags {
@@ -303,12 +265,12 @@ h4 {
 }
 
 /* Couleurs de h4 adaptées aux fiches */
-#f1 h4 { color: var(--c-f1); }
-#f2 h4 { color: var(--c-f2); }
-#f3 h4 { color: var(--c-f3); }
-#f4 h4 { color: var(--c-f4); }
-#f5 h4 { color: var(--c-f5); }
-#f6 h4 { color: var(--c-f6); }
+#f1 h4 { color: var(--c-f1); } /*Du besoin client au cahier des charges*/
+#f2 h4 { color: var(--c-f2); } /*Un protocole réseau pour une application client/serveur*/
+#f3 h4 { color: var(--c-f3); } /*Installer MariaDB, scripter le déploiement sur VM*/
+#f4 h4 { color: var(--c-f4); } /*Accéder aux données depuis l’application*/
+#f5 h4 { color: var(--c-f5); } /*Intégrer la sécurité dans un service réseau*/
+#f6 h4 { color: var(--c-f6); } /*Documenter, choisir ses outils, travailler en équipe*/
 
 ul {
   margin: 0.35rem 0;
@@ -317,6 +279,7 @@ ul {
 
 li {
   margin: 0.25rem 0;
+  color: #111111;
 }
 
 blockquote {
@@ -335,6 +298,7 @@ pre {
   font-size: 0.82rem;
   line-height: 1.45;
   border: 1px solid var(--line);
+  color: #111111;
 }
 
 code {
@@ -359,10 +323,11 @@ th, td {
   padding: 0.45rem 0.65rem;
   text-align: left;
   vertical-align: top;
+  color: #111111;
 }
 
 th {
-  background: var(--card);
+  background: #f7f9f9;
   font-weight: 600;
   color: var(--acc);
 }
